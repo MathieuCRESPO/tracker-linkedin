@@ -1,0 +1,398 @@
+<style>
+#litracker *{box-sizing:border-box;margin:0;padding:0}
+#litracker{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;padding:1.5rem;border-radius:12px}
+#litracker .header{background:#fff;border:1px solid #e5e4e0;border-radius:10px;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:1.25rem}
+#litracker .header h2{font-size:15px;font-weight:500;margin:0}
+#litracker .header p{font-size:11px;color:#999;margin-top:2px}
+#litracker .logo{font-size:13px;font-weight:600;color:#7F77DD;white-space:nowrap}
+#litracker .header-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#litracker .btn-action{background:none;border:1px solid #e5e4e0;border-radius:6px;padding:5px 12px;font-size:11px;color:#666;cursor:pointer;white-space:nowrap;font-family:inherit}
+#litracker .btn-action:hover{background:#f5f4f0;border-color:#ccc}
+#litracker .btn-action.danger:hover{border-color:#f09595;color:#a32d2d;background:#fcebeb}
+#litracker .btn-action.primary{background:#7F77DD;border-color:#7F77DD;color:#fff}
+#litracker .btn-action.primary:hover{background:#6B63C8}
+#litracker .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:1.25rem}
+#litracker .mc{background:#fff;border-radius:10px;border:1px solid #e5e4e0;padding:13px 15px}
+#litracker .ml{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+#litracker .mv{font-size:20px;font-weight:500;color:#1a1a1a}
+#litracker .ms{font-size:11px;color:#bbb;margin-top:2px}
+#litracker .prog-wrap{height:3px;background:#f0efe9;border-radius:2px;margin-top:8px;overflow:hidden}
+#litracker .prog-fill{height:100%;border-radius:2px;background:#7F77DD;transition:width .4s}
+#litracker .card{background:#fff;border-radius:10px;border:1px solid #e5e4e0;overflow:hidden}
+#litracker .card-header{padding:12px 16px;border-bottom:1px solid #f0efe9;display:flex;align-items:center;justify-content:space-between}
+#litracker .card-header span{font-size:12px;color:#888}
+#litracker .filter-tabs{display:flex;gap:4px}
+#litracker .ft{background:none;border:1px solid #e5e4e0;border-radius:6px;padding:4px 10px;font-size:11px;color:#888;cursor:pointer;font-family:inherit}
+#litracker .ft.active{background:#7F77DD;border-color:#7F77DD;color:#fff}
+#litracker table{width:100%;border-collapse:collapse;font-size:13px}
+#litracker thead th{font-size:10px;font-weight:500;color:#999;text-transform:uppercase;letter-spacing:.04em;padding:9px 10px;text-align:left;border-bottom:1px solid #e5e4e0;background:#faf9f7;white-space:nowrap}
+#litracker tbody tr{border-bottom:1px solid #f5f4f0;cursor:pointer;transition:background .1s}
+#litracker tbody tr:last-child{border-bottom:none}
+#litracker tbody tr:hover{background:#faf9f7}
+#litracker tbody tr.expanded{background:#faf9f7}
+#litracker td{padding:10px 10px;vertical-align:middle}
+#litracker .pn{font-size:10px;color:#ccc;font-weight:500;width:28px}
+#litracker .pt{font-size:13px;font-weight:500;color:#1a1a1a}
+#litracker .pa{font-size:11px;color:#999;margin-top:1px}
+#litracker .badge{display:inline-block;font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;white-space:nowrap}
+#litracker .b-planned{background:#f0efe9;color:#666}
+#litracker .b-draft{background:#EEEDFE;color:#3C3489}
+#litracker .b-ready{background:#FAEEDA;color:#633806}
+#litracker .b-published{background:#E1F5EE;color:#085041}
+#litracker .se{color:#ccc}
+#litracker .eng{font-size:11px;color:#7F77DD;font-weight:500}
+#litracker .expand-row{display:none;background:#faf9f7}
+#litracker .expand-row.open{display:table-row}
+#litracker .expand-cell{padding:0 10px 16px 38px;border-bottom:1px solid #e5e4e0}
+#litracker .expand-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+#litracker .expand-section{background:#fff;border:1px solid #e5e4e0;border-radius:8px;padding:14px 16px}
+#litracker .es-title{font-size:10px;font-weight:500;color:#999;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+#litracker .content-body{font-size:12px;color:#444;line-height:1.7;white-space:pre-wrap}
+#litracker .perf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#litracker .pstat{background:#f5f4f0;border-radius:6px;padding:10px 12px}
+#litracker .pstat-l{font-size:10px;color:#999;margin-bottom:3px}
+#litracker .pstat-v{font-size:18px;font-weight:500;color:#1a1a1a}
+#litracker .date-row{display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+#litracker .date-item{font-size:12px;color:#666}
+#litracker .date-item span{font-weight:500;color:#1a1a1a}
+#litracker .edit-btn{background:#7F77DD;border:none;border-radius:6px;padding:6px 14px;font-size:11px;font-weight:500;cursor:pointer;color:#fff;margin-top:10px;font-family:inherit}
+#litracker .edit-btn:hover{background:#6B63C8}
+#litracker .variante{background:#faf9f7;border:1px solid #e5e4e0;border-radius:7px;padding:10px 12px;margin-bottom:8px}
+#litracker .variante:last-child{margin-bottom:0}
+#litracker .variante-body{font-size:12px;color:#555;line-height:1.6;white-space:pre-wrap}
+#litracker .ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:99999;align-items:center;justify-content:center}
+#litracker .ov.open{display:flex}
+#litracker .mo{background:#fff;border-radius:12px;border:1px solid #e5e4e0;padding:1.5rem;width:480px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.1)}
+#litracker .mo h3{font-size:14px;font-weight:500;margin-bottom:1.25rem;color:#1a1a1a;padding-bottom:.75rem;border-bottom:1px solid #f0efe9}
+#litracker .mo-section{margin-bottom:1.25rem}
+#litracker .mo-section-title{font-size:10px;font-weight:500;color:#999;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+#litracker .fi{margin-bottom:10px}
+#litracker .fi label{display:block;font-size:11px;color:#888;margin-bottom:4px}
+#litracker .fi input,#litracker .fi select,#litracker .fi textarea{width:100%;padding:8px 10px;border:1px solid #e5e4e0;border-radius:7px;font-size:13px;color:#1a1a1a;background:#fff;outline:none;font-family:inherit}
+#litracker .fi textarea{resize:vertical;min-height:120px;line-height:1.6}
+#litracker .fi input:focus,#litracker .fi select:focus,#litracker .fi textarea:focus{border-color:#7F77DD}
+#litracker .fi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#litracker .ma{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem;padding-top:.75rem;border-top:1px solid #f0efe9}
+#litracker .bc{background:none;border:1px solid #e5e4e0;border-radius:7px;padding:7px 16px;font-size:13px;cursor:pointer;color:#555;font-family:inherit}
+#litracker .bs{background:#7F77DD;border:none;border-radius:7px;padding:7px 18px;font-size:13px;font-weight:500;cursor:pointer;color:#fff;font-family:inherit}
+#litracker .bs:hover{background:#6B63C8}
+#litracker .confirm-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:999999;align-items:center;justify-content:center}
+#litracker .confirm-ov.open{display:flex}
+#litracker .confirm-box{background:#fff;border-radius:12px;border:1px solid #e5e4e0;padding:1.5rem;width:340px;max-width:90vw;box-shadow:0 8px 32px rgba(0,0,0,.1)}
+#litracker .confirm-box h3{font-size:14px;font-weight:500;margin-bottom:.5rem;color:#1a1a1a}
+#litracker .confirm-box p{font-size:13px;color:#666;line-height:1.5;margin-bottom:1.25rem}
+#litracker .confirm-actions{display:flex;gap:8px;justify-content:flex-end}
+#litracker .btn-cc{background:none;border:1px solid #e5e4e0;border-radius:7px;padding:7px 16px;font-size:13px;cursor:pointer;color:#555;font-family:inherit}
+#litracker .btn-co{background:#a32d2d;border:none;border-radius:7px;padding:7px 16px;font-size:13px;font-weight:500;cursor:pointer;color:#fff;font-family:inherit}
+#litracker .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:12px;padding:8px 18px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9999999}
+#litracker .toast.show{opacity:1}
+@media(max-width:800px){
+  #litracker .metrics{grid-template-columns:repeat(2,1fr)}
+  #litracker .expand-grid{grid-template-columns:1fr}
+  #litracker td:nth-child(5),#litracker td:nth-child(6),#litracker td:nth-child(7),#litracker td:nth-child(8),#litracker td:nth-child(9),
+  #litracker th:nth-child(5),#litracker th:nth-child(6),#litracker th:nth-child(7),#litracker th:nth-child(8),#litracker th:nth-child(9){display:none}
+}
+</style>
+
+<div id="litracker">
+  <div class="header">
+    <div>
+      <h2>Tracker LinkedIn — Série Sales &amp; Marketing</h2>
+      <p>Planning · Contenu · Performances</p>
+    </div>
+    <div class="header-actions">
+      <div class="logo">Cecurity.com</div>
+      <button class="btn-action primary" onclick="litracker.exportData()">⬇ Exporter</button>
+      <label class="btn-action" style="cursor:pointer">⬆ Importer<input type="file" accept=".json" onchange="litracker.importData(event)" style="display:none"></label>
+      <button class="btn-action danger" onclick="litracker.askReset()">↺ Réinitialiser</button>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="mc"><div class="ml">Publiés</div><div class="mv" id="lit_m1">—</div><div class="ms">sur 9 posts</div><div class="prog-wrap"><div class="prog-fill" id="lit_prog" style="width:0%"></div></div></div>
+    <div class="mc"><div class="ml">Impressions totales</div><div class="mv" id="lit_m2">—</div><div class="ms">cumulées</div></div>
+    <div class="mc"><div class="ml">Engagement moyen</div><div class="mv" id="lit_m3">—</div><div class="ms">interactions / impressions</div></div>
+    <div class="mc"><div class="ml">Meilleur post</div><div class="mv" id="lit_m4" style="font-size:13px;padding-top:3px">—</div><div class="ms" id="lit_m4b">—</div></div>
+    <div class="mc"><div class="ml">Prochain post</div><div class="mv" id="lit_m5" style="font-size:14px;padding-top:2px">—</div><div class="ms" id="lit_m5b">—</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span>Cliquez sur un post pour voir le détail</span>
+      <div class="filter-tabs">
+        <button class="ft active" onclick="litracker.filterPosts('all',this)">Tous</button>
+        <button class="ft" onclick="litracker.filterPosts('published',this)">Publiés</button>
+        <button class="ft" onclick="litracker.filterPosts('planned',this)">Planifiés</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Post</th><th>Date prévue</th><th>Statut</th><th>Impressions</th><th>Likes</th><th>Coms</th><th>Partages</th><th>Engagement</th><th></th></tr></thead>
+      <tbody id="lit_tb"></tbody>
+    </table>
+  </div>
+
+  <!-- Modale édition -->
+  <div class="ov" id="lit_ov">
+    <div class="mo">
+      <h3 id="lit_mh">Mettre à jour</h3>
+      <div class="mo-section">
+        <div class="mo-section-title">Planning</div>
+        <div class="fi-grid">
+          <div class="fi"><label>Statut</label><select id="lit_fs"><option value="planned">Planifié</option><option value="draft">En rédaction</option><option value="ready">Prêt à publier</option><option value="published">Publié</option></select></div>
+          <div class="fi"><label>Date de publication</label><input type="date" id="lit_fd"/></div>
+        </div>
+      </div>
+      <div class="mo-section">
+        <div class="mo-section-title">Contenu</div>
+        <div class="fi"><label>Texte du post (version finale)</label><textarea id="lit_ftxt" placeholder="Coller le texte du post ici..."></textarea></div>
+        <div class="fi"><label>Angle / note éditoriale</label><input type="text" id="lit_fangle"/></div>
+        <div class="fi"><label>Variantes non retenues — séparer par ---</label><textarea id="lit_fvar" placeholder="Angle A — ...(texte)...&#10;---&#10;Angle B — ...(texte)..." style="min-height:80px"></textarea></div>
+      </div>
+      <div class="mo-section">
+        <div class="mo-section-title">Performances LinkedIn</div>
+        <div class="fi-grid">
+          <div class="fi"><label>Impressions</label><input type="number" id="lit_fi" placeholder="ex: 4200"/></div>
+          <div class="fi"><label>Likes</label><input type="number" id="lit_fl" placeholder="ex: 87"/></div>
+          <div class="fi"><label>Commentaires</label><input type="number" id="lit_fc" placeholder="ex: 23"/></div>
+          <div class="fi"><label>Partages</label><input type="number" id="lit_fsh" placeholder="ex: 12"/></div>
+          <div class="fi"><label>Clics</label><input type="number" id="lit_fclk" placeholder="ex: 340"/></div>
+          <div class="fi"><label>Nouveaux abonnés</label><input type="number" id="lit_fabs" placeholder="ex: 14"/></div>
+        </div>
+        <div class="fi"><label>Notes / observations</label><input type="text" id="lit_fnotes" placeholder="ex: Fort engagement DG, beaucoup de DMs"/></div>
+      </div>
+      <div class="ma"><button class="bc" onclick="litracker.cl()">Annuler</button><button class="bs" onclick="litracker.sv()">Enregistrer</button></div>
+    </div>
+  </div>
+
+  <!-- Modale reset -->
+  <div class="confirm-ov" id="lit_confirm">
+    <div class="confirm-box">
+      <h3>Réinitialiser le tracker ?</h3>
+      <p>Toutes vos données saisies seront effacées. Pensez à exporter d'abord si vous voulez les conserver.</p>
+      <div class="confirm-actions">
+        <button class="btn-cc" onclick="litracker.closeConfirm()">Annuler</button>
+        <button class="btn-co" onclick="litracker.doReset()">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="lit_toast"></div>
+</div>
+
+<script>
+var litracker = (function(){
+  var STORAGE_KEY = 'li_mc_wp_v1';
+  var DEF = [
+    {n:1,t:"Nouvelle nomination",a:"Annonce — court-circuiter l'alignement",d:"2025-06-03",s:"published",txt:"On parle beaucoup d'alignement Sales-Marketing. On a décidé d'arrêter d'en parler.\n\nOn m'a confié la direction du Marketing chez Cecurity, en plus du Commercial.\n\nUne logique simple derrière ça : un lead mal qualifié coûte plus cher qu'une campagne ratée. Et un sales qui ne comprend pas le message marketing perd du temps à chaque rendez-vous.\n\nOn a décidé de court-circuiter ça. ⚡\n\nMême objectifs, même lecture du marché, même discours. Le marketing génère mieux, le sales convertit plus vite, la rétention renforce la crédibilité, et ça recommence.\n\nC'est ce cercle qu'on construit sur nos trois domaines : dématérialisation RH, facturation électronique, archivage certifié.\n\nPremière année : 135% de l'objectif. 🚀 La suite s'annonce plus large.",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+    {n:2,t:"Le diagnostic",a:"L'organigramme ment",d:null,s:"draft",txt:"L'alignement Sales-Marketing, tout le monde dit que c'est un problème d'outil ou de process.\n\nC'est faux.\n\nC'est un problème de lecture du marché. Quand les deux équipes ne regardent pas le même client, au même moment, avec le même niveau de précision — tout le reste est du bruit.\n\nJ'ai vu des boîtes avec un CRM parfait, des réunions hebdo Sales-Marketing bien cadrées, un dashboard partagé en temps réel.\n\nEt un taux de conversion qui stagnait.\n\nParce que le marketing construisait des personas vieux de 18 mois. Pendant que les sales revenaient du terrain avec autre chose.\n\nMais le vrai problème est encore plus profond : quand les deux directions restent séparées, elles se brident mutuellement.\n\nLe marketing freine son plan parce que les sales n'ont pas la capacité de traiter. Les sales adaptent leur discours sans en informer le marketing. Chacun optimise son périmètre. Personne n'optimise le résultat.\n\nL'enjeu n'est pas de fusionner les deux casquettes — c'est de construire le meilleur des deux sans hériter des contraintes de chacune.\n\nUne direction qui pense marketing et arbitre en fonction de la capacité commerciale réelle. Pas l'inverse.\n\nTant que les deux directions vivent sur des versions différentes de la réalité, aucun process ne sauvera rien. ⚡\n\nDans votre boîte, qui arbitre vraiment entre ambition marketing et capacité commerciale ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle B — Le coût invisible\n\nUn lead mal qualifié, ça ne coûte pas juste une heure de rendez-vous raté.\n\nÇa coûte le cycle de vente complet.\n\nLe brief mal cadré. La démo préparée pour le mauvais interlocuteur. Le sales qui repart sans suite — et qui recommence. Multipliez par le volume. Regardez le résultat.\n\nPourtant personne ne calcule vraiment ce chiffre. Parce qu'il n'est dans le budget ni du marketing ni du commercial. Il est dans le crack entre les deux.\n\nPersonne n'est responsable de ce trou. Donc personne ne le répare.\n\nNous, on a décidé de supprimer le trou. Pas avec un outil. Avec une seule direction.\n\nPremière année : 135% de l'objectif.\n\nLe coût de l'alignement est nul. Le coût du désalignement, lui, est réel.\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+    {n:3,t:"Le coût caché",a:"La réunion hebdo ne sert à rien",d:null,s:"planned",txt:"La plupart des boîtes ont une réunion Sales-Marketing.\n\nToutes les semaines. Ordre du jour. Compte-rendu. Actions.\n\nEt pourtant.\n\nLe marketing continue de produire des contenus que les sales n'utilisent jamais. Les sales continuent d'adapter le message en rendez-vous sans le remonter. Et le pipeline reste plein de leads qui n'auraient jamais dû y entrer.\n\nLa réunion ne règle rien parce qu'elle traite le symptôme, pas la cause.\n\nLe vrai problème : deux équipes avec des objectifs proches mais des métriques différentes. Le marketing optimise le volume. Le commercial optimise le closing. Personne n'optimise le chemin entre les deux.\n\nCe chemin, c'est là que se perd l'argent.\n\nOn a arrêté les réunions de coordination. On a fusionné les directions.\n\nRésultat : plus de débats sur la qualité des leads. Plus de blâme croisé en fin de trimestre. Une seule lecture du marché, un seul discours, une seule responsabilité.\n\nLa coordination est un pansement. L'intégration est une solution.\n\nVotre réunion Sales-Marketing, elle sert à quoi concrètement ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle A — Le trou dans le budget\n\nUn lead mal qualifié ne coûte pas une heure de rendez-vous raté.\n\nIl coûte le cycle entier.\n\nLe brief bâclé. La démo préparée pour le mauvais interlocuteur. Le sales qui repart sans suite et recommence la semaine d'après. Multipliez par le volume. Regardez le résultat.\n\nPourtant ce chiffre n'est dans le budget de personne.\n\nNous, on a décidé de supprimer le crack. Pas avec un outil. Pas avec une réunion de plus. Avec une seule direction qui porte les deux P&L.\n\nLe coût de l'alignement est nul. Le coût du désalignement, lui, est bien réel — il est juste invisible dans vos tableaux de bord.\n\nVous le calculez, ce chiffre ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+    {n:4,t:"La thèse",a:"Le directeur de revenus",d:null,s:"planned",txt:"Le directeur commercial de demain n'est pas un meilleur vendeur.\n\nC'est un directeur de revenus.\n\nLa différence est fondamentale. Le vendeur optimise le closing. Le directeur de revenus optimise le chemin entier — de la première impression au renouvellement. Il pense acquisition, conversion, rétention comme un seul flux continu. Pas trois sujets pour trois équipes.\n\nCe glissement est déjà en train de se produire. Les boîtes qui performent ne séparent plus \"générer\" et \"convertir\". Elles ont compris que le message qui attire et le message qui convainc doivent être le même.\n\nChez Cecurity, on a fait ce choix. Une seule direction qui lit le marché, construit le discours, et répond du résultat — de la campagne au contrat signé.\n\nCe n'est pas une question de taille d'entreprise. C'est une question de clarté sur qui porte quoi.\n\nTant que marketing et commercial ont des P&L séparés, ils auront des vérités séparées.\n\nDans votre organisation, qui est responsable du revenu — vraiment ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle B — Le message unique\n\nVotre client reçoit en moyenne 7 messages de votre entreprise avant de signer.\n\nCombien viennent du marketing ? Combien viennent du commercial ?\n\nEt surtout — est-ce qu'ils disent la même chose ?\n\nDans la plupart des boîtes, la réponse est non. Le marketing parle de valeur et de vision. Le sales parle de fonctionnalités et de prix. Le client, lui, essaie de réconcilier les deux.\n\nC'est là que se perd la confiance. Pas dans l'offre. Dans la cohérence.\n\nOn a résolu ça en supprimant la frontière entre les deux. Même brief, même angle, même vocabulaire.\n\nLe discours commercial est trop important pour être laissé au commercial seul.\n\nChez vous, qui écrit le message que vos sales portent en rendez-vous ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+    {n:5,t:"La méthode",a:"3 décisions — 135%",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+    {n:6,t:"Le contre-pied",a:"Ce qui ne marche pas",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+    {n:7,t:"Le profil",a:"Ni super-sales ni brand manager",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+    {n:8,t:"L'interpellation",a:"Post participatif — lancer la communauté",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+    {n:9,t:"Le signal faible",a:"Vision long terme — SaaS / dématérialisation",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null}
+  ];
+
+  function loadData(){
+    try{
+      var saved=localStorage.getItem(STORAGE_KEY);
+      if(saved){
+        var parsed=JSON.parse(saved);
+        return DEF.map(function(def,i){
+          var u=parsed[i]||{};
+          return Object.assign({},def,{
+            d:u.d!==undefined?u.d:def.d,s:u.s||def.s,
+            i:u.i!==undefined?u.i:def.i,l:u.l!==undefined?u.l:def.l,
+            c:u.c!==undefined?u.c:def.c,sh:u.sh!==undefined?u.sh:def.sh,
+            clk:u.clk!==undefined?u.clk:def.clk,abs:u.abs!==undefined?u.abs:def.abs,
+            notes:u.notes!==undefined?u.notes:def.notes,
+            txt:(u.txt&&u.txt!=='')?u.txt:def.txt,
+            var:(u.var&&u.var!=='')?u.var:def.var,
+            a:u.a||def.a
+          });
+        });
+      }
+    }catch(e){}
+    return JSON.parse(JSON.stringify(DEF));
+  }
+
+  var dt=loadData();
+  var ei=null;
+  var currentFilter='all';
+  var expanded={};
+
+  function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(dt))}
+  function sd(v){if(!v)return null;var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function bc(s){var map={planned:['b-planned','Planifié'],draft:['b-draft','En rédaction'],ready:['b-ready','Prêt'],published:['b-published','Publié']};var r=map[s]||['b-planned',s];return'<span class="badge '+r[0]+'">'+r[1]+'</span>'}
+  function engRate(d){if(!d.i)return null;return(((d.l||0)+(d.c||0)+(d.sh||0))/d.i*100).toFixed(1)+'%'}
+  function showToast(msg){var t=document.getElementById('lit_toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
+
+  function exportData(){
+    var blob=new Blob([JSON.stringify(dt,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='tracker_linkedin_backup_'+new Date().toISOString().slice(0,10)+'.json';
+    a.click();
+    showToast('✓ Données exportées');
+  }
+
+  function importData(e){
+    var file=e.target.files[0];
+    if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(ev){
+      try{
+        var imported=JSON.parse(ev.target.result);
+        if(!Array.isArray(imported))throw new Error();
+        dt=DEF.map(function(def,i){
+          var u=imported[i]||{};
+          return Object.assign({},def,{
+            d:u.d!==undefined?u.d:def.d,s:u.s||def.s,
+            i:u.i!==undefined?u.i:null,l:u.l!==undefined?u.l:null,
+            c:u.c!==undefined?u.c:null,sh:u.sh!==undefined?u.sh:null,
+            clk:u.clk!==undefined?u.clk:null,abs:u.abs!==undefined?u.abs:null,
+            notes:u.notes||null,
+            txt:(u.txt&&u.txt!=='')?u.txt:def.txt,
+            var:(u.var&&u.var!=='')?u.var:def.var,
+            a:u.a||def.a
+          });
+        });
+        save();re();
+        showToast('✓ Données importées avec succès');
+      }catch(err){showToast('⚠ Fichier invalide');}
+    };
+    reader.readAsText(file);
+    e.target.value='';
+  }
+
+  function filterPosts(f,btn){
+    currentFilter=f;
+    var tabs=document.querySelectorAll('#litracker .ft');
+    for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');
+    btn.classList.add('active');re();
+  }
+  function toggle(i){expanded[i]=!expanded[i];re()}
+
+  function renderVariantes(varStr){
+    if(!varStr||!varStr.trim())return'';
+    var parts=varStr.split('---').map(function(v){return v.trim()}).filter(Boolean);
+    return'<div style="margin-top:12px"><div class="es-title" style="margin-bottom:8px">Variantes non retenues</div>'+parts.map(function(v){return'<div class="variante"><div class="variante-body">'+esc(v)+'</div></div>'}).join('')+'</div>';
+  }
+
+  function re(){
+    var filtered=currentFilter==='all'?dt:currentFilter==='published'?dt.filter(function(d){return d.s==='published'}):dt.filter(function(d){return d.s!=='published'});
+    var html='';
+    for(var fi=0;fi<filtered.length;fi++){
+      var d=filtered[fi];
+      var ri=dt.indexOf(d);
+      var er=engRate(d);
+      var isExp=expanded[ri];
+      var smap={planned:'Planifié',draft:'En rédaction',ready:'Prêt',published:'Publié'};
+      html+='<tr onclick="litracker.toggle('+ri+')" class="'+(isExp?'expanded':'')+'">'+
+        '<td class="pn">'+String(d.n).padStart(2,'0')+'</td>'+
+        '<td><div class="pt">'+esc(d.t)+'</div><div class="pa">'+esc(d.a)+'</div></td>'+
+        '<td style="font-size:13px;color:#555;white-space:nowrap">'+(d.d?sd(d.d):'<span class="se">—</span>')+'</td>'+
+        '<td>'+bc(d.s)+'</td>'+
+        '<td style="font-size:13px">'+(d.i!=null?d.i.toLocaleString('fr-FR'):'<span class="se">—</span>')+'</td>'+
+        '<td style="font-size:13px">'+(d.l!=null?d.l:'<span class="se">—</span>')+'</td>'+
+        '<td style="font-size:13px">'+(d.c!=null?d.c:'<span class="se">—</span>')+'</td>'+
+        '<td style="font-size:13px">'+(d.sh!=null?d.sh:'<span class="se">—</span>')+'</td>'+
+        '<td>'+(er?'<span class="eng">'+er+'</span>':'<span class="se">—</span>')+'</td>'+
+        '<td style="color:#bbb;font-size:11px">'+(isExp?'▲':'▼')+'</td>'+
+        '</tr>'+
+        '<tr class="expand-row '+(isExp?'open':'')+'">'+
+        '<td colspan="10" class="expand-cell">'+
+        '<div class="expand-grid">'+
+        '<div class="expand-section">'+
+        '<div class="es-title">Contenu du post</div>'+
+        (d.txt?'<div class="content-body">'+esc(d.txt)+'</div>':'<div style="font-size:12px;color:#bbb;font-style:italic">Pas encore de contenu rédigé.</div>')+
+        renderVariantes(d.var)+
+        '</div>'+
+        '<div>'+
+        '<div class="expand-section" style="margin-bottom:12px">'+
+        '<div class="es-title">Planning</div>'+
+        '<div class="date-row">'+
+        '<div class="date-item">Date : <span>'+(d.d?sd(d.d):'À planifier')+'</span></div>'+
+        '<div class="date-item">Statut : <span>'+(smap[d.s]||d.s)+'</span></div>'+
+        '</div>'+
+        (d.notes?'<div style="font-size:12px;color:#666;background:#fff;border:1px solid #e5e4e0;border-radius:6px;padding:8px 10px;margin-top:6px">'+esc(d.notes)+'</div>':'')+
+        '<button class="edit-btn" onclick="event.stopPropagation();litracker.op('+ri+')">✏️ Modifier ce post</button>'+
+        '</div>'+
+        '<div class="expand-section">'+
+        '<div class="es-title">Performances</div>'+
+        '<div class="perf-grid">'+
+        '<div class="pstat"><div class="pstat-l">Impressions</div><div class="pstat-v">'+(d.i!=null?d.i.toLocaleString('fr-FR'):'—')+'</div></div>'+
+        '<div class="pstat"><div class="pstat-l">Engagement</div><div class="pstat-v" style="color:'+(d.i?'#7F77DD':'#1a1a1a')+'">'+(engRate(d)||'—')+'</div></div>'+
+        '<div class="pstat"><div class="pstat-l">Likes</div><div class="pstat-v">'+(d.l!=null?d.l:'—')+'</div></div>'+
+        '<div class="pstat"><div class="pstat-l">Commentaires</div><div class="pstat-v">'+(d.c!=null?d.c:'—')+'</div></div>'+
+        '<div class="pstat"><div class="pstat-l">Partages</div><div class="pstat-v">'+(d.sh!=null?d.sh:'—')+'</div></div>'+
+        '<div class="pstat"><div class="pstat-l">Clics</div><div class="pstat-v">'+(d.clk!=null?d.clk:'—')+'</div></div>'+
+        '<div class="pstat"><div class="pstat-l">Nv. abonnés</div><div class="pstat-v">'+(d.abs!=null?d.abs:'—')+'</div></div>'+
+        '</div></div></div></div></td></tr>';
+    }
+    document.getElementById('lit_tb').innerHTML=html;
+    um();
+  }
+
+  function um(){
+    var pub=dt.filter(function(d){return d.s==='published'});
+    document.getElementById('lit_m1').textContent=pub.length;
+    document.getElementById('lit_prog').style.width=Math.round(pub.length/dt.length*100)+'%';
+    var ti=pub.filter(function(d){return d.i}).reduce(function(a,d){return a+d.i},0);
+    document.getElementById('lit_m2').textContent=ti>0?ti.toLocaleString('fr-FR'):'—';
+    var rs=pub.filter(function(d){return d.i&&(d.l||d.c||d.sh)}).map(function(d){return((d.l||0)+(d.c||0)+(d.sh||0))/d.i*100});
+    document.getElementById('lit_m3').textContent=rs.length?(rs.reduce(function(a,b){return a+b},0)/rs.length).toFixed(1)+'%':'—';
+    var best=pub.filter(function(d){return d.i}).sort(function(a,b){return((b.l||0)+(b.c||0)+(b.sh||0))/b.i-((a.l||0)+(a.c||0)+(a.sh||0))/a.i})[0];
+    document.getElementById('lit_m4').textContent=best?'#'+String(best.n).padStart(2,'0')+' — '+best.t:'—';
+    document.getElementById('lit_m4b').textContent=best&&best.i?(((best.l||0)+(best.c||0)+(best.sh||0))/best.i*100).toFixed(1)+'% engagement':'—';
+    var nx=dt.find(function(d){return d.s!=='published'});
+    if(nx){document.getElementById('lit_m5').textContent=nx.d?sd(nx.d):'À planifier';document.getElementById('lit_m5b').textContent='#'+String(nx.n).padStart(2,'0')+' — '+nx.t;}
+  }
+
+  function op(i){
+    ei=i;var d=dt[i];
+    document.getElementById('lit_mh').textContent='#'+String(d.n).padStart(2,'0')+' — '+d.t;
+    document.getElementById('lit_fs').value=d.s;
+    document.getElementById('lit_fd').value=d.d||'';
+    document.getElementById('lit_ftxt').value=d.txt||'';
+    document.getElementById('lit_fangle').value=d.a||'';
+    document.getElementById('lit_fvar').value=d.var||'';
+    document.getElementById('lit_fi').value=d.i||'';
+    document.getElementById('lit_fl').value=d.l||'';
+    document.getElementById('lit_fc').value=d.c||'';
+    document.getElementById('lit_fsh').value=d.sh||'';
+    document.getElementById('lit_fclk').value=d.clk||'';
+    document.getElementById('lit_fabs').value=d.abs||'';
+    document.getElementById('lit_fnotes').value=d.notes||'';
+    document.getElementById('lit_ov').classList.add('open');
+  }
+  function cl(){document.getElementById('lit_ov').classList.remove('open');ei=null}
+  function sv(){
+    if(ei===null)return;
+    dt[ei].s=document.getElementById('lit_fs').value;
+    dt[ei].d=document.getElementById('lit_fd').value||null;
+    dt[ei].txt=document.getElementById('lit_ftxt').value||'';
+    dt[ei].a=document.getElementById('lit_fangle').value||dt[ei].a;
+    dt[ei].var=document.getElementById('lit_fvar').value||'';
+    dt[ei].i=parseInt(document.getElementById('lit_fi').value)||null;
+    dt[ei].l=parseInt(document.getElementById('lit_fl').value)||null;
+    dt[ei].c=parseInt(document.getElementById('lit_fc').value)||null;
+    dt[ei].sh=parseInt(document.getElementById('lit_fsh').value)||null;
+    dt[ei].clk=parseInt(document.getElementById('lit_fclk').value)||null;
+    dt[ei].abs=parseInt(document.getElementById('lit_fabs').value)||null;
+    dt[ei].notes=document.getElementById('lit_fnotes').value||null;
+    save();cl();re();showToast('✓ Enregistré');
+  }
+  function askReset(){document.getElementById('lit_confirm').classList.add('open')}
+  function closeConfirm(){document.getElementById('lit_confirm').classList.remove('open')}
+  function doReset(){localStorage.removeItem(STORAGE_KEY);dt=JSON.parse(JSON.stringify(DEF));expanded={};closeConfirm();re();showToast('Tracker réinitialisé')}
+
+  document.getElementById('lit_ov').addEventListener('click',function(e){if(e.target===this)cl()});
+  document.getElementById('lit_confirm').addEventListener('click',function(e){if(e.target===this)closeConfirm()});
+  re();
+
+  return{exportData:exportData,importData:importData,filterPosts:filterPosts,toggle:toggle,op:op,cl:cl,sv:sv,askReset:askReset,closeConfirm:closeConfirm,doReset:doReset};
+})();
+</script>

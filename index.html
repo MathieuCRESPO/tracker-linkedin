@@ -96,10 +96,7 @@
 
 <div id="litracker">
   <div class="header">
-    <div>
-      <h2>Tracker LinkedIn — Série Sales &amp; Marketing</h2>
-      <p>Planning · Contenu · Performances</p>
-    </div>
+    <div><h2>Tracker LinkedIn — Série Sales &amp; Marketing</h2><p>Planning · Contenu · Performances</p></div>
     <div class="header-actions">
       <div class="logo">Cecurity.com</div>
       <button class="btn-action primary" onclick="litracker.exportData()">⬇ Exporter</button>
@@ -107,7 +104,6 @@
       <button class="btn-action danger" onclick="litracker.askReset()">↺ Réinitialiser</button>
     </div>
   </div>
-
   <div class="metrics">
     <div class="mc"><div class="ml">Publiés</div><div class="mv" id="lit_m1">—</div><div class="ms">sur 9 posts</div><div class="prog-wrap"><div class="prog-fill" id="lit_prog" style="width:0%"></div></div></div>
     <div class="mc"><div class="ml">Impressions totales</div><div class="mv" id="lit_m2">—</div><div class="ms">cumulées</div></div>
@@ -115,7 +111,6 @@
     <div class="mc"><div class="ml">Meilleur post</div><div class="mv" id="lit_m4" style="font-size:13px;padding-top:3px">—</div><div class="ms" id="lit_m4b">—</div></div>
     <div class="mc"><div class="ml">Prochain post</div><div class="mv" id="lit_m5" style="font-size:14px;padding-top:2px">—</div><div class="ms" id="lit_m5b">—</div></div>
   </div>
-
   <div class="card">
     <div class="card-header">
       <span>Cliquez sur un post pour voir le détail</span>
@@ -130,8 +125,6 @@
       <tbody id="lit_tb"></tbody>
     </table>
   </div>
-
-  <!-- Modale édition -->
   <div class="ov" id="lit_ov">
     <div class="mo">
       <h3 id="lit_mh">Mettre à jour</h3>
@@ -146,253 +139,226 @@
         <div class="mo-section-title">Contenu</div>
         <div class="fi"><label>Texte du post (version finale)</label><textarea id="lit_ftxt" placeholder="Coller le texte du post ici..."></textarea></div>
         <div class="fi"><label>Angle / note éditoriale</label><input type="text" id="lit_fangle"/></div>
-        <div class="fi"><label>Variantes non retenues — séparer par ---</label><textarea id="lit_fvar" placeholder="Angle A — ...(texte)...&#10;---&#10;Angle B — ...(texte)..." style="min-height:80px"></textarea></div>
+        <div class="fi"><label>Variantes non retenues — séparer par ---</label><textarea id="lit_fvar" style="min-height:80px"></textarea></div>
       </div>
       <div class="mo-section">
         <div class="mo-section-title">Performances LinkedIn</div>
         <div class="fi-grid">
-          <div class="fi"><label>Impressions</label><input type="number" id="lit_fi" placeholder="ex: 4200"/></div>
-          <div class="fi"><label>Likes</label><input type="number" id="lit_fl" placeholder="ex: 87"/></div>
-          <div class="fi"><label>Commentaires</label><input type="number" id="lit_fc" placeholder="ex: 23"/></div>
-          <div class="fi"><label>Partages</label><input type="number" id="lit_fsh" placeholder="ex: 12"/></div>
-          <div class="fi"><label>Clics</label><input type="number" id="lit_fclk" placeholder="ex: 340"/></div>
-          <div class="fi"><label>Nouveaux abonnés</label><input type="number" id="lit_fabs" placeholder="ex: 14"/></div>
+          <div class="fi"><label>Impressions</label><input type="number" id="lit_fi"/></div>
+          <div class="fi"><label>Likes</label><input type="number" id="lit_fl"/></div>
+          <div class="fi"><label>Commentaires</label><input type="number" id="lit_fc"/></div>
+          <div class="fi"><label>Partages</label><input type="number" id="lit_fsh"/></div>
+          <div class="fi"><label>Clics</label><input type="number" id="lit_fclk"/></div>
+          <div class="fi"><label>Nouveaux abonnés</label><input type="number" id="lit_fabs"/></div>
         </div>
-        <div class="fi"><label>Notes / observations</label><input type="text" id="lit_fnotes" placeholder="ex: Fort engagement DG, beaucoup de DMs"/></div>
+        <div class="fi"><label>Notes / observations</label><input type="text" id="lit_fnotes"/></div>
       </div>
       <div class="ma"><button class="bc" onclick="litracker.cl()">Annuler</button><button class="bs" onclick="litracker.sv()">Enregistrer</button></div>
     </div>
   </div>
-
-  <!-- Modale reset -->
   <div class="confirm-ov" id="lit_confirm">
     <div class="confirm-box">
       <h3>Réinitialiser le tracker ?</h3>
-      <p>Toutes vos données saisies seront effacées. Pensez à exporter d'abord si vous voulez les conserver.</p>
+      <p>Toutes vos données saisies seront effacées. Pensez à exporter d'abord.</p>
       <div class="confirm-actions">
         <button class="btn-cc" onclick="litracker.closeConfirm()">Annuler</button>
         <button class="btn-co" onclick="litracker.doReset()">Réinitialiser</button>
       </div>
     </div>
   </div>
-
   <div class="toast" id="lit_toast"></div>
 </div>
 
 <script>
-var litracker = (function(){
-  var STORAGE_KEY = 'li_mc_wp_v1';
-  var DEF = [
-    {n:1,t:"Nouvelle nomination",a:"Annonce — court-circuiter l'alignement",d:"2025-06-03",s:"published",txt:"On parle beaucoup d'alignement Sales-Marketing. On a décidé d'arrêter d'en parler.\n\nOn m'a confié la direction du Marketing chez Cecurity, en plus du Commercial.\n\nUne logique simple derrière ça : un lead mal qualifié coûte plus cher qu'une campagne ratée. Et un sales qui ne comprend pas le message marketing perd du temps à chaque rendez-vous.\n\nOn a décidé de court-circuiter ça. ⚡\n\nMême objectifs, même lecture du marché, même discours. Le marketing génère mieux, le sales convertit plus vite, la rétention renforce la crédibilité, et ça recommence.\n\nC'est ce cercle qu'on construit sur nos trois domaines : dématérialisation RH, facturation électronique, archivage certifié.\n\nPremière année : 135% de l'objectif. 🚀 La suite s'annonce plus large.",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
-    {n:2,t:"Le diagnostic",a:"L'organigramme ment",d:null,s:"draft",txt:"L'alignement Sales-Marketing, tout le monde dit que c'est un problème d'outil ou de process.\n\nC'est faux.\n\nC'est un problème de lecture du marché. Quand les deux équipes ne regardent pas le même client, au même moment, avec le même niveau de précision — tout le reste est du bruit.\n\nJ'ai vu des boîtes avec un CRM parfait, des réunions hebdo Sales-Marketing bien cadrées, un dashboard partagé en temps réel.\n\nEt un taux de conversion qui stagnait.\n\nParce que le marketing construisait des personas vieux de 18 mois. Pendant que les sales revenaient du terrain avec autre chose.\n\nMais le vrai problème est encore plus profond : quand les deux directions restent séparées, elles se brident mutuellement.\n\nLe marketing freine son plan parce que les sales n'ont pas la capacité de traiter. Les sales adaptent leur discours sans en informer le marketing. Chacun optimise son périmètre. Personne n'optimise le résultat.\n\nL'enjeu n'est pas de fusionner les deux casquettes — c'est de construire le meilleur des deux sans hériter des contraintes de chacune.\n\nUne direction qui pense marketing et arbitre en fonction de la capacité commerciale réelle. Pas l'inverse.\n\nTant que les deux directions vivent sur des versions différentes de la réalité, aucun process ne sauvera rien. ⚡\n\nDans votre boîte, qui arbitre vraiment entre ambition marketing et capacité commerciale ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle B — Le coût invisible\n\nUn lead mal qualifié, ça ne coûte pas juste une heure de rendez-vous raté.\n\nÇa coûte le cycle de vente complet.\n\nLe brief mal cadré. La démo préparée pour le mauvais interlocuteur. Le sales qui repart sans suite — et qui recommence. Multipliez par le volume. Regardez le résultat.\n\nPourtant personne ne calcule vraiment ce chiffre. Parce qu'il n'est dans le budget ni du marketing ni du commercial. Il est dans le crack entre les deux.\n\nPersonne n'est responsable de ce trou. Donc personne ne le répare.\n\nNous, on a décidé de supprimer le trou. Pas avec un outil. Avec une seule direction.\n\nPremière année : 135% de l'objectif.\n\nLe coût de l'alignement est nul. Le coût du désalignement, lui, est réel.\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
-    {n:3,t:"Le coût caché",a:"La réunion hebdo ne sert à rien",d:null,s:"planned",txt:"La plupart des boîtes ont une réunion Sales-Marketing.\n\nToutes les semaines. Ordre du jour. Compte-rendu. Actions.\n\nEt pourtant.\n\nLe marketing continue de produire des contenus que les sales n'utilisent jamais. Les sales continuent d'adapter le message en rendez-vous sans le remonter. Et le pipeline reste plein de leads qui n'auraient jamais dû y entrer.\n\nLa réunion ne règle rien parce qu'elle traite le symptôme, pas la cause.\n\nLe vrai problème : deux équipes avec des objectifs proches mais des métriques différentes. Le marketing optimise le volume. Le commercial optimise le closing. Personne n'optimise le chemin entre les deux.\n\nCe chemin, c'est là que se perd l'argent.\n\nOn a arrêté les réunions de coordination. On a fusionné les directions.\n\nRésultat : plus de débats sur la qualité des leads. Plus de blâme croisé en fin de trimestre. Une seule lecture du marché, un seul discours, une seule responsabilité.\n\nLa coordination est un pansement. L'intégration est une solution.\n\nVotre réunion Sales-Marketing, elle sert à quoi concrètement ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle A — Le trou dans le budget\n\nUn lead mal qualifié ne coûte pas une heure de rendez-vous raté.\n\nIl coûte le cycle entier.\n\nLe brief bâclé. La démo préparée pour le mauvais interlocuteur. Le sales qui repart sans suite et recommence la semaine d'après. Multipliez par le volume. Regardez le résultat.\n\nPourtant ce chiffre n'est dans le budget de personne.\n\nNous, on a décidé de supprimer le crack. Pas avec un outil. Pas avec une réunion de plus. Avec une seule direction qui porte les deux P&L.\n\nLe coût de l'alignement est nul. Le coût du désalignement, lui, est bien réel — il est juste invisible dans vos tableaux de bord.\n\nVous le calculez, ce chiffre ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
-    {n:4,t:"La thèse",a:"Le directeur de revenus",d:null,s:"planned",txt:"Le directeur commercial de demain n'est pas un meilleur vendeur.\n\nC'est un directeur de revenus.\n\nLa différence est fondamentale. Le vendeur optimise le closing. Le directeur de revenus optimise le chemin entier — de la première impression au renouvellement. Il pense acquisition, conversion, rétention comme un seul flux continu. Pas trois sujets pour trois équipes.\n\nCe glissement est déjà en train de se produire. Les boîtes qui performent ne séparent plus \"générer\" et \"convertir\". Elles ont compris que le message qui attire et le message qui convainc doivent être le même.\n\nChez Cecurity, on a fait ce choix. Une seule direction qui lit le marché, construit le discours, et répond du résultat — de la campagne au contrat signé.\n\nCe n'est pas une question de taille d'entreprise. C'est une question de clarté sur qui porte quoi.\n\nTant que marketing et commercial ont des P&L séparés, ils auront des vérités séparées.\n\nDans votre organisation, qui est responsable du revenu — vraiment ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle B — Le message unique\n\nVotre client reçoit en moyenne 7 messages de votre entreprise avant de signer.\n\nCombien viennent du marketing ? Combien viennent du commercial ?\n\nEt surtout — est-ce qu'ils disent la même chose ?\n\nDans la plupart des boîtes, la réponse est non. Le marketing parle de valeur et de vision. Le sales parle de fonctionnalités et de prix. Le client, lui, essaie de réconcilier les deux.\n\nC'est là que se perd la confiance. Pas dans l'offre. Dans la cohérence.\n\nOn a résolu ça en supprimant la frontière entre les deux. Même brief, même angle, même vocabulaire.\n\nLe discours commercial est trop important pour être laissé au commercial seul.\n\nChez vous, qui écrit le message que vos sales portent en rendez-vous ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
-    {n:5,t:"La méthode",a:"3 décisions — 135%",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
-    {n:6,t:"Le contre-pied",a:"Ce qui ne marche pas",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
-    {n:7,t:"Le profil",a:"Ni super-sales ni brand manager",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
-    {n:8,t:"L'interpellation",a:"Post participatif — lancer la communauté",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
-    {n:9,t:"Le signal faible",a:"Vision long terme — SaaS / dématérialisation",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null}
-  ];
+var litracker=(function(){
+var SK='li_mc_wp_v1';
+var DEF=[
+{n:1,t:"Nouvelle nomination",a:"Annonce — court-circuiter l'alignement",d:"2025-06-03",s:"published",txt:"On parle beaucoup d'alignement Sales-Marketing. On a décidé d'arrêter d'en parler.\n\nOn m'a confié la direction du Marketing chez Cecurity, en plus du Commercial.\n\nUne logique simple derrière ça : un lead mal qualifié coûte plus cher qu'une campagne ratée. Et un sales qui ne comprend pas le message marketing perd du temps à chaque rendez-vous.\n\nOn a décidé de court-circuiter ça. ⚡\n\nMême objectifs, même lecture du marché, même discours. Le marketing génère mieux, le sales convertit plus vite, la rétention renforce la crédibilité, et ça recommence.\n\nC'est ce cercle qu'on construit sur nos trois domaines : dématérialisation RH, facturation électronique, archivage certifié.\n\nPremière année : 135% de l'objectif. 🚀 La suite s'annonce plus large.",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+{n:2,t:"Le diagnostic",a:"L'organigramme ment",d:null,s:"draft",txt:"L'alignement Sales-Marketing, tout le monde dit que c'est un problème d'outil ou de process.\n\nC'est faux.\n\nC'est un problème de lecture du marché. Quand les deux équipes ne regardent pas le même client, au même moment, avec le même niveau de précision — tout le reste est du bruit.\n\nJ'ai vu des boîtes avec un CRM parfait, des réunions hebdo Sales-Marketing bien cadrées, un dashboard partagé en temps réel.\n\nEt un taux de conversion qui stagnait.\n\nParce que le marketing construisait des personas vieux de 18 mois. Pendant que les sales revenaient du terrain avec autre chose.\n\nMais le vrai problème est encore plus profond : quand les deux directions restent séparées, elles se brident mutuellement.\n\nLe marketing freine son plan parce que les sales n'ont pas la capacité de traiter. Les sales adaptent leur discours sans en informer le marketing. Chacun optimise son périmètre. Personne n'optimise le résultat.\n\nL'enjeu n'est pas de fusionner les deux casquettes — c'est de construire le meilleur des deux sans hériter des contraintes de chacune.\n\nUne direction qui pense marketing et arbitre en fonction de la capacité commerciale réelle. Pas l'inverse.\n\nTant que les deux directions vivent sur des versions différentes de la réalité, aucun process ne sauvera rien. ⚡\n\nDans votre boîte, qui arbitre vraiment entre ambition marketing et capacité commerciale ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle B — Le coût invisible\n\nUn lead mal qualifié, ça ne coûte pas juste une heure de rendez-vous raté.\n\nÇa coûte le cycle de vente complet.\n\nLe brief mal cadré. La démo préparée pour le mauvais interlocuteur. Le sales qui repart sans suite — et qui recommence. Multipliez par le volume. Regardez le résultat.\n\nPourtant personne ne calcule vraiment ce chiffre. Parce qu'il n'est dans le budget ni du marketing ni du commercial. Il est dans le crack entre les deux.\n\nPersonne n'est responsable de ce trou. Donc personne ne le répare.\n\nNous, on a décidé de supprimer le trou. Pas avec un outil. Avec une seule direction.\n\nPremière année : 135% de l'objectif.\n\nLe coût de l'alignement est nul. Le coût du désalignement, lui, est réel.\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+{n:3,t:"Le coût caché",a:"La réunion hebdo ne sert à rien",d:null,s:"planned",txt:"La plupart des boîtes ont une réunion Sales-Marketing.\n\nToutes les semaines. Ordre du jour. Compte-rendu. Actions.\n\nEt pourtant.\n\nLe marketing continue de produire des contenus que les sales n'utilisent jamais. Les sales continuent d'adapter le message en rendez-vous sans le remonter. Et le pipeline reste plein de leads qui n'auraient jamais dû y entrer.\n\nLa réunion ne règle rien parce qu'elle traite le symptôme, pas la cause.\n\nLe vrai problème : deux équipes avec des objectifs proches mais des métriques différentes. Le marketing optimise le volume. Le commercial optimise le closing. Personne n'optimise le chemin entre les deux.\n\nCe chemin, c'est là que se perd l'argent.\n\nOn a arrêté les réunions de coordination. On a fusionné les directions.\n\nRésultat : plus de débats sur la qualité des leads. Plus de blâme croisé en fin de trimestre. Une seule lecture du marché, un seul discours, une seule responsabilité.\n\nLa coordination est un pansement. L'intégration est une solution.\n\nVotre réunion Sales-Marketing, elle sert à quoi concrètement ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle A — Le trou dans le budget\n\nUn lead mal qualifié ne coûte pas une heure de rendez-vous raté.\n\nIl coûte le cycle entier.\n\nLe brief bâclé. La démo préparée pour le mauvais interlocuteur. Le sales qui repart sans suite et recommence la semaine d'après. Multipliez par le volume. Regardez le résultat.\n\nPourtant ce chiffre n'est dans le budget de personne.\n\nNous, on a décidé de supprimer le crack. Pas avec un outil. Pas avec une réunion de plus. Avec une seule direction qui porte les deux P&L.\n\nLe coût de l'alignement est nul. Le coût du désalignement, lui, est bien réel — il est juste invisible dans vos tableaux de bord.\n\nVous le calculez, ce chiffre ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+{n:4,t:"La thèse",a:"Le directeur de revenus",d:null,s:"planned",txt:"Le directeur commercial de demain n'est pas un meilleur vendeur.\n\nC'est un directeur de revenus.\n\nLa différence est fondamentale. Le vendeur optimise le closing. Le directeur de revenus optimise le chemin entier — de la première impression au renouvellement. Il pense acquisition, conversion, rétention comme un seul flux continu. Pas trois sujets pour trois équipes.\n\nCe glissement est déjà en train de se produire. Les boîtes qui performent ne séparent plus \"générer\" et \"convertir\". Elles ont compris que le message qui attire et le message qui convainc doivent être le même.\n\nChez Cecurity, on a fait ce choix. Une seule direction qui lit le marché, construit le discours, et répond du résultat — de la campagne au contrat signé.\n\nCe n'est pas une question de taille d'entreprise. C'est une question de clarté sur qui porte quoi.\n\nTant que marketing et commercial ont des P&L séparés, ils auront des vérités séparées.\n\nDans votre organisation, qui est responsable du revenu — vraiment ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle B — Le message unique\n\nVotre client reçoit en moyenne 7 messages de votre entreprise avant de signer.\n\nCombien viennent du marketing ? Combien viennent du commercial ?\n\nEt surtout — est-ce qu'ils disent la même chose ?\n\nDans la plupart des boîtes, la réponse est non. Le marketing parle de valeur et de vision. Le sales parle de fonctionnalités et de prix. Le client, lui, essaie de réconcilier les deux.\n\nC'est là que se perd la confiance. Pas dans l'offre. Dans la cohérence.\n\nOn a résolu ça en supprimant la frontière entre les deux. Même brief, même angle, même vocabulaire.\n\nLe discours commercial est trop important pour être laissé au commercial seul.\n\nChez vous, qui écrit le message que vos sales portent en rendez-vous ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+{n:5,t:"La méthode",a:"Six chantiers — 135%",d:null,s:"planned",txt:"135% la première année. Voilà les six choses qu'on a changées.\n\n1. Un atelier personas en début d'exercice. Deux groupes mixtes — marketing et sales dans la même salle. Une seule vision du client, construite ensemble, avant tout le reste.\n\n2. Un seul CRM pour les deux. Le marketing voit le pipeline, le sales voit les campagnes. Plus de boîtes noires.\n\n3. Une synchronisation hebdo. Courte, cadrée, obligatoire. Ce qui remonte du terrain change le plan de la semaine suivante.\n\n4. Les argumentaires co-construits. Le sales ne reçoit pas un deck — il l'a fait avec le marketing. La différence se sent en rendez-vous.\n\n5. Un partage mensuel de best practices. Les deux équipes dans la même salle. Ce qui marche circule dans les deux sens.\n\n6. Un plan d'action décidé ensemble. Pas de validation descendante. Une décision commune.\n\nSix mois pour installer. Un an pour voir le résultat.\n\nSur ces six points, vous en êtes où ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle A — Le système\n\n135% de l'objectif la première année.\n\nPas de magie. Un système.\n\nVoilà ce qu'on a vraiment changé chez Cecurity.\n\nOn a commencé par le contexte marché. Marketing et commercial partagent la même lecture : mêmes signaux, mêmes tendances, mêmes opportunités identifiées.\n\nOn a mis en place un CRM commun. Un seul outil, une seule base de données.\n\nOn synchronise les deux équipes chaque semaine. Pas pour se donner bonne conscience — pour ajuster en temps réel.\n\nOn construit les argumentaires et les decks ensemble. Ce que le marketing écrit, le sales l'a co-construit.\n\nChaque mois, on partage les best practices en présence des deux équipes.\n\nEt surtout : le plan d'action est décidé en commun. Pas soumis. Pas validé. Décidé ensemble.\n\nSix chantiers. Aucun outil miracle. Juste de l'alignement structuré.\n\nLequel de ces six vous semble le plus difficile à mettre en place ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique\n---\nAngle B — La transformation de gouvernance\n\nOn m'a souvent demandé comment on a fait 135% la première année.\n\nLa vraie réponse : on a arrêté de gérer deux directions et on a commencé à piloter un seul flux.\n\nLa façon dont on lit le marché. La façon dont on planifie. La façon dont on parle au client.\n\nLe résultat : moins de friction, moins de débats en fin de trimestre, plus de vitesse sur le closing.\n\nCe n'est pas une transformation digitale. C'est une transformation de gouvernance.\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+{n:6,t:"Le contre-pied",a:"La fausse limite",d:null,s:"planned",txt:"On me demande souvent si ce modèle tient dans une grande structure.\n\nMa réponse honnête : je ne sais pas. Mais j'ai un doute sur le doute.\n\nL'argument classique : dans une organisation de 500, 1000 personnes, impossible de fusionner Sales et Marketing. Trop de volume, trop de spécialisation, trop de territoires.\n\nMais est-ce vraiment une limite structurelle ? Ou une guerre de territoire qu'on a appris à appeler contrainte organisationnelle ?\n\nParce que la vraie question n'est pas la taille. C'est la lisibilité des responsabilités. Une grande entreprise avec dix BU n'a pas besoin d'un seul directeur commercial et marketing. Elle a besoin que dans chaque BU, quelqu'un porte les deux logiques ensemble — la génération et la conversion, le message et le résultat.\n\nLe modèle n'est pas une affaire de taille. C'est une affaire de grain.\n\nLà où vous avez un marché à adresser, vous avez besoin d'une tête qui pense les deux. Que cette tête pilote 3 personnes ou 30.\n\nLa vraie limite, c'est peut-être moins la structure que la volonté de trancher.\n\nDans votre organisation, c'est une contrainte réelle ou une habitude qu'on n'a jamais remise en question ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle A — Ce qu'on vous vend ne marche pas\n\nOn vous vend beaucoup de choses pour aligner Sales et Marketing.\n\nDes outils de revenue ops. Des plateformes d'automatisation. Des frameworks GTM. Des consultants en transformation commerciale.\n\nUn outil ne résout pas un problème de gouvernance. Si les deux équipes n'ont pas la même vision du client, le meilleur CRM du marché ne changera rien — il automatisera juste le désalignement.\n\nUn framework ne remplace pas une décision. RevOps, ABM, smarketing... Ces approches sont utiles quand la direction est claire. Elles deviennent des usines à réunions quand personne ne tranche.\n\nLe problème Sales-Marketing n'est pas technique. Il est politique.\n\nDans votre boîte, c'est quoi le vrai blocage ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique\n---\nAngle B — L'erreur que tout le monde fait\n\nLa première chose que font la plupart des boîtes pour aligner Sales et Marketing ?\n\nElles créent un poste.\n\nDirecteur de la croissance. Head of Revenue. Chief Revenue Officer. Le titre change, le problème reste.\n\nParce que coller une personne entre deux directions qui ne se parlent pas ne crée pas l'alignement — ça crée un troisième silo.\n\nLe problème n'est pas un manque de coordination. C'est un manque de décision sur qui porte quoi.\n\nPas un poste de plus. Une structure différente.\n\nVous avez déjà essayé le CRO ? Ça a marché ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+{n:7,t:"Le profil",a:"L'association des points forts",d:null,s:"planned",txt:"Quand on m'a confié les deux directions, on m'a demandé si j'étais plutôt commercial ou plutôt marketing.\n\nMauvaise question.\n\nLudovic Girodon l'a formulé mieux que je ne l'aurais fait : \"Quand on est manager, il ne faut pas chercher à être le meilleur de l'équipe... mais chercher à avoir la meilleure équipe.\"\n\nFabien Galthié va encore plus loin. Dans son échange avec Charles Pépin, il explique qu'il ne cherche pas à corriger les faiblesses de ses joueurs. Il renforce leurs points forts à leur poste précis. Et c'est l'association de ces points forts les uns à côté des autres qui fait gagner le XV de France.\n\nC'est exactement comme ça qu'on pilote cette direction.\n\nPas en étant le meilleur marketeur de l'équipe. Ni le meilleur vendeur. En ayant une équipe marketing solide sur ce qu'elle sait faire — construire le message, générer la demande. Et une équipe commerciale solide sur ce qu'elle sait faire — qualifier, convaincre, closer.\n\nMon rôle n'est pas de maîtriser les deux à leur niveau. C'est de faire en sorte que leurs points forts s'additionnent plutôt que de se neutraliser.\n\nUne équipe Sales-Marketing qui performe, ce n'est pas une équipe de gens qui se ressemblent. C'est une équipe où chacun excelle à son poste et comprend celui du voisin.\n\nVous recrutez pour les points forts ou pour l'absence de points faibles ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle A — Désapprendre la frontière\n\nQuand on m'a confié les deux directions, on m'a demandé si j'étais plutôt commercial ou plutôt marketing.\n\nComme si la réponse définissait ce que j'allais faire du poste.\n\nLa vraie réponse : ça ne devrait pas avoir d'importance.\n\nCe que ce rôle demande n'est pas une double compétence technique. C'est une façon de penser. Quelqu'un qui voit le client avant de voir le canal.\n\nCe qui manque n'est pas un super-sales qui fait du marketing en plus. Ni un brand manager qui apprend à closer.\n\nC'est quelqu'un qui a désappris la frontière.\n\nPas un profil hybride. Un profil différent.\n\nVous le reconnaissez comment, ce profil, dans un CV ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique\n---\nAngle B — Comment le reconnaître\n\nOn cherche souvent le mauvais profil pour ce rôle.\n\nCe n'est pas défini par son historique. Il est défini par une obsession : le revenu comme flux continu.\n\nTrois choses le trahissent en entretien : il parle du client avant de parler du canal. Il remet en question les métriques des deux équipes. Et quand vous lui montrez un dashboard plein de leads, sa première question n'est pas \"c'est bien\" — c'est \"combien ont signé ?\"\n\nCe profil existe. Il est rare. Et il ne postule pas sur vos annonces classiques.\n\nVous le trouvez où, vous ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+{n:8,t:"L'interpellation",a:"Les phrases du terrain",d:null,s:"planned",txt:"Huit mois que j'écris sur la convergence Sales-Marketing.\n\nVoilà ce que j'ai entendu en retour.\n\n\"Chez nous c'est le directeur commercial qui absorbe tout — le marketing n'a pas vraiment voix au chapitre.\"\n\n\"On a essayé de fusionner les deux à un moment. Ça a créé plus de tensions que de résultats.\"\n\n\"Notre problème c'est pas l'organigramme. C'est que les deux équipes ne se font pas confiance.\"\n\n\"On fait semblant d'être alignés en réunion. Derrière, chacun fait ce qu'il veut.\"\n\nCes phrases, je les reconnais. J'y suis passé.\n\nEt elles pointent toutes vers le même endroit : le problème n'est jamais là où on croit qu'il est.\n\nJe veux en entendre d'autres. Pas pour collecter des témoignages — pour construire la suite de ce travail avec les situations réelles du terrain.\n\nQuelle est la phrase qui décrit le mieux votre situation Sales-Marketing aujourd'hui ?\n\n#Sales #Marketing #SaaS #ConfianceNumérique",var:"Angle A — Le sondage direct\n\nOn a beaucoup écrit sur ce sujet ces derniers mois.\n\nMais la vraie question, c'est vous.\n\nDans votre organisation, Sales et Marketing — c'est quoi la situation réelle ?\n\n🔵 Deux directions qui se parlent peu et s'ignorent poliment\n🔵 Des réunions de coordination qui tournent en rond\n🔵 Un alignement de façade — mêmes objectifs sur le papier, lectures différentes dans les faits\n🔵 Un vrai fonctionnement intégré qui produit des résultats\n\nRépondez en commentaire. Ou en DM si vous préférez échanger en privé.\n\n#Sales #Marketing #SaaS #ConfianceNumérique",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null},
+{n:9,t:"Le signal faible",a:"À définir — après les retours des posts 1-8",d:null,s:"planned",txt:"",var:"",i:null,l:null,c:null,sh:null,clk:null,abs:null,notes:null}
+];
 
-  function loadData(){
-    try{
-      var saved=localStorage.getItem(STORAGE_KEY);
-      if(saved){
-        var parsed=JSON.parse(saved);
-        return DEF.map(function(def,i){
-          var u=parsed[i]||{};
-          return Object.assign({},def,{
-            d:u.d!==undefined?u.d:def.d,s:u.s||def.s,
-            i:u.i!==undefined?u.i:def.i,l:u.l!==undefined?u.l:def.l,
-            c:u.c!==undefined?u.c:def.c,sh:u.sh!==undefined?u.sh:def.sh,
-            clk:u.clk!==undefined?u.clk:def.clk,abs:u.abs!==undefined?u.abs:def.abs,
-            notes:u.notes!==undefined?u.notes:def.notes,
-            txt:(u.txt&&u.txt!=='')?u.txt:def.txt,
-            var:(u.var&&u.var!=='')?u.var:def.var,
-            a:u.a||def.a
-          });
+function loadData(){
+  try{
+    var saved=localStorage.getItem(SK);
+    if(saved){
+      var parsed=JSON.parse(saved);
+      return DEF.map(function(def,i){
+        var u=parsed[i]||{};
+        return Object.assign({},def,{
+          d:u.d!==undefined?u.d:def.d,s:u.s||def.s,
+          i:u.i!==undefined?u.i:def.i,l:u.l!==undefined?u.l:def.l,
+          c:u.c!==undefined?u.c:def.c,sh:u.sh!==undefined?u.sh:def.sh,
+          clk:u.clk!==undefined?u.clk:def.clk,abs:u.abs!==undefined?u.abs:def.abs,
+          notes:u.notes!==undefined?u.notes:def.notes,
+          txt:(u.txt&&u.txt!=='')?u.txt:def.txt,
+          var:(u.var&&u.var!=='')?u.var:def.var,
+          a:u.a||def.a
         });
-      }
-    }catch(e){}
-    return JSON.parse(JSON.stringify(DEF));
-  }
-
-  var dt=loadData();
-  var ei=null;
-  var currentFilter='all';
-  var expanded={};
-
-  function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(dt))}
-  function sd(v){if(!v)return null;var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-  function bc(s){var map={planned:['b-planned','Planifié'],draft:['b-draft','En rédaction'],ready:['b-ready','Prêt'],published:['b-published','Publié']};var r=map[s]||['b-planned',s];return'<span class="badge '+r[0]+'">'+r[1]+'</span>'}
-  function engRate(d){if(!d.i)return null;return(((d.l||0)+(d.c||0)+(d.sh||0))/d.i*100).toFixed(1)+'%'}
-  function showToast(msg){var t=document.getElementById('lit_toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
-
-  function exportData(){
-    var blob=new Blob([JSON.stringify(dt,null,2)],{type:'application/json'});
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='tracker_linkedin_backup_'+new Date().toISOString().slice(0,10)+'.json';
-    a.click();
-    showToast('✓ Données exportées');
-  }
-
-  function importData(e){
-    var file=e.target.files[0];
-    if(!file)return;
-    var reader=new FileReader();
-    reader.onload=function(ev){
-      try{
-        var imported=JSON.parse(ev.target.result);
-        if(!Array.isArray(imported))throw new Error();
-        dt=DEF.map(function(def,i){
-          var u=imported[i]||{};
-          return Object.assign({},def,{
-            d:u.d!==undefined?u.d:def.d,s:u.s||def.s,
-            i:u.i!==undefined?u.i:null,l:u.l!==undefined?u.l:null,
-            c:u.c!==undefined?u.c:null,sh:u.sh!==undefined?u.sh:null,
-            clk:u.clk!==undefined?u.clk:null,abs:u.abs!==undefined?u.abs:null,
-            notes:u.notes||null,
-            txt:(u.txt&&u.txt!=='')?u.txt:def.txt,
-            var:(u.var&&u.var!=='')?u.var:def.var,
-            a:u.a||def.a
-          });
-        });
-        save();re();
-        showToast('✓ Données importées avec succès');
-      }catch(err){showToast('⚠ Fichier invalide');}
-    };
-    reader.readAsText(file);
-    e.target.value='';
-  }
-
-  function filterPosts(f,btn){
-    currentFilter=f;
-    var tabs=document.querySelectorAll('#litracker .ft');
-    for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');
-    btn.classList.add('active');re();
-  }
-  function toggle(i){expanded[i]=!expanded[i];re()}
-
-  function renderVariantes(varStr){
-    if(!varStr||!varStr.trim())return'';
-    var parts=varStr.split('---').map(function(v){return v.trim()}).filter(Boolean);
-    return'<div style="margin-top:12px"><div class="es-title" style="margin-bottom:8px">Variantes non retenues</div>'+parts.map(function(v){return'<div class="variante"><div class="variante-body">'+esc(v)+'</div></div>'}).join('')+'</div>';
-  }
-
-  function re(){
-    var filtered=currentFilter==='all'?dt:currentFilter==='published'?dt.filter(function(d){return d.s==='published'}):dt.filter(function(d){return d.s!=='published'});
-    var html='';
-    for(var fi=0;fi<filtered.length;fi++){
-      var d=filtered[fi];
-      var ri=dt.indexOf(d);
-      var er=engRate(d);
-      var isExp=expanded[ri];
-      var smap={planned:'Planifié',draft:'En rédaction',ready:'Prêt',published:'Publié'};
-      html+='<tr onclick="litracker.toggle('+ri+')" class="'+(isExp?'expanded':'')+'">'+
-        '<td class="pn">'+String(d.n).padStart(2,'0')+'</td>'+
-        '<td><div class="pt">'+esc(d.t)+'</div><div class="pa">'+esc(d.a)+'</div></td>'+
-        '<td style="font-size:13px;color:#555;white-space:nowrap">'+(d.d?sd(d.d):'<span class="se">—</span>')+'</td>'+
-        '<td>'+bc(d.s)+'</td>'+
-        '<td style="font-size:13px">'+(d.i!=null?d.i.toLocaleString('fr-FR'):'<span class="se">—</span>')+'</td>'+
-        '<td style="font-size:13px">'+(d.l!=null?d.l:'<span class="se">—</span>')+'</td>'+
-        '<td style="font-size:13px">'+(d.c!=null?d.c:'<span class="se">—</span>')+'</td>'+
-        '<td style="font-size:13px">'+(d.sh!=null?d.sh:'<span class="se">—</span>')+'</td>'+
-        '<td>'+(er?'<span class="eng">'+er+'</span>':'<span class="se">—</span>')+'</td>'+
-        '<td style="color:#bbb;font-size:11px">'+(isExp?'▲':'▼')+'</td>'+
-        '</tr>'+
-        '<tr class="expand-row '+(isExp?'open':'')+'">'+
-        '<td colspan="10" class="expand-cell">'+
-        '<div class="expand-grid">'+
-        '<div class="expand-section">'+
-        '<div class="es-title">Contenu du post</div>'+
-        (d.txt?'<div class="content-body">'+esc(d.txt)+'</div>':'<div style="font-size:12px;color:#bbb;font-style:italic">Pas encore de contenu rédigé.</div>')+
-        renderVariantes(d.var)+
-        '</div>'+
-        '<div>'+
-        '<div class="expand-section" style="margin-bottom:12px">'+
-        '<div class="es-title">Planning</div>'+
-        '<div class="date-row">'+
-        '<div class="date-item">Date : <span>'+(d.d?sd(d.d):'À planifier')+'</span></div>'+
-        '<div class="date-item">Statut : <span>'+(smap[d.s]||d.s)+'</span></div>'+
-        '</div>'+
-        (d.notes?'<div style="font-size:12px;color:#666;background:#fff;border:1px solid #e5e4e0;border-radius:6px;padding:8px 10px;margin-top:6px">'+esc(d.notes)+'</div>':'')+
-        '<button class="edit-btn" onclick="event.stopPropagation();litracker.op('+ri+')">✏️ Modifier ce post</button>'+
-        '</div>'+
-        '<div class="expand-section">'+
-        '<div class="es-title">Performances</div>'+
-        '<div class="perf-grid">'+
-        '<div class="pstat"><div class="pstat-l">Impressions</div><div class="pstat-v">'+(d.i!=null?d.i.toLocaleString('fr-FR'):'—')+'</div></div>'+
-        '<div class="pstat"><div class="pstat-l">Engagement</div><div class="pstat-v" style="color:'+(d.i?'#7F77DD':'#1a1a1a')+'">'+(engRate(d)||'—')+'</div></div>'+
-        '<div class="pstat"><div class="pstat-l">Likes</div><div class="pstat-v">'+(d.l!=null?d.l:'—')+'</div></div>'+
-        '<div class="pstat"><div class="pstat-l">Commentaires</div><div class="pstat-v">'+(d.c!=null?d.c:'—')+'</div></div>'+
-        '<div class="pstat"><div class="pstat-l">Partages</div><div class="pstat-v">'+(d.sh!=null?d.sh:'—')+'</div></div>'+
-        '<div class="pstat"><div class="pstat-l">Clics</div><div class="pstat-v">'+(d.clk!=null?d.clk:'—')+'</div></div>'+
-        '<div class="pstat"><div class="pstat-l">Nv. abonnés</div><div class="pstat-v">'+(d.abs!=null?d.abs:'—')+'</div></div>'+
-        '</div></div></div></div></td></tr>';
+      });
     }
-    document.getElementById('lit_tb').innerHTML=html;
-    um();
-  }
+  }catch(e){}
+  return JSON.parse(JSON.stringify(DEF));
+}
 
-  function um(){
-    var pub=dt.filter(function(d){return d.s==='published'});
-    document.getElementById('lit_m1').textContent=pub.length;
-    document.getElementById('lit_prog').style.width=Math.round(pub.length/dt.length*100)+'%';
-    var ti=pub.filter(function(d){return d.i}).reduce(function(a,d){return a+d.i},0);
-    document.getElementById('lit_m2').textContent=ti>0?ti.toLocaleString('fr-FR'):'—';
-    var rs=pub.filter(function(d){return d.i&&(d.l||d.c||d.sh)}).map(function(d){return((d.l||0)+(d.c||0)+(d.sh||0))/d.i*100});
-    document.getElementById('lit_m3').textContent=rs.length?(rs.reduce(function(a,b){return a+b},0)/rs.length).toFixed(1)+'%':'—';
-    var best=pub.filter(function(d){return d.i}).sort(function(a,b){return((b.l||0)+(b.c||0)+(b.sh||0))/b.i-((a.l||0)+(a.c||0)+(a.sh||0))/a.i})[0];
-    document.getElementById('lit_m4').textContent=best?'#'+String(best.n).padStart(2,'0')+' — '+best.t:'—';
-    document.getElementById('lit_m4b').textContent=best&&best.i?(((best.l||0)+(best.c||0)+(best.sh||0))/best.i*100).toFixed(1)+'% engagement':'—';
-    var nx=dt.find(function(d){return d.s!=='published'});
-    if(nx){document.getElementById('lit_m5').textContent=nx.d?sd(nx.d):'À planifier';document.getElementById('lit_m5b').textContent='#'+String(nx.n).padStart(2,'0')+' — '+nx.t;}
-  }
+var dt=loadData(),ei=null,cf='all',ex={};
 
-  function op(i){
-    ei=i;var d=dt[i];
-    document.getElementById('lit_mh').textContent='#'+String(d.n).padStart(2,'0')+' — '+d.t;
-    document.getElementById('lit_fs').value=d.s;
-    document.getElementById('lit_fd').value=d.d||'';
-    document.getElementById('lit_ftxt').value=d.txt||'';
-    document.getElementById('lit_fangle').value=d.a||'';
-    document.getElementById('lit_fvar').value=d.var||'';
-    document.getElementById('lit_fi').value=d.i||'';
-    document.getElementById('lit_fl').value=d.l||'';
-    document.getElementById('lit_fc').value=d.c||'';
-    document.getElementById('lit_fsh').value=d.sh||'';
-    document.getElementById('lit_fclk').value=d.clk||'';
-    document.getElementById('lit_fabs').value=d.abs||'';
-    document.getElementById('lit_fnotes').value=d.notes||'';
-    document.getElementById('lit_ov').classList.add('open');
-  }
-  function cl(){document.getElementById('lit_ov').classList.remove('open');ei=null}
-  function sv(){
-    if(ei===null)return;
-    dt[ei].s=document.getElementById('lit_fs').value;
-    dt[ei].d=document.getElementById('lit_fd').value||null;
-    dt[ei].txt=document.getElementById('lit_ftxt').value||'';
-    dt[ei].a=document.getElementById('lit_fangle').value||dt[ei].a;
-    dt[ei].var=document.getElementById('lit_fvar').value||'';
-    dt[ei].i=parseInt(document.getElementById('lit_fi').value)||null;
-    dt[ei].l=parseInt(document.getElementById('lit_fl').value)||null;
-    dt[ei].c=parseInt(document.getElementById('lit_fc').value)||null;
-    dt[ei].sh=parseInt(document.getElementById('lit_fsh').value)||null;
-    dt[ei].clk=parseInt(document.getElementById('lit_fclk').value)||null;
-    dt[ei].abs=parseInt(document.getElementById('lit_fabs').value)||null;
-    dt[ei].notes=document.getElementById('lit_fnotes').value||null;
-    save();cl();re();showToast('✓ Enregistré');
-  }
-  function askReset(){document.getElementById('lit_confirm').classList.add('open')}
-  function closeConfirm(){document.getElementById('lit_confirm').classList.remove('open')}
-  function doReset(){localStorage.removeItem(STORAGE_KEY);dt=JSON.parse(JSON.stringify(DEF));expanded={};closeConfirm();re();showToast('Tracker réinitialisé')}
+function save(){localStorage.setItem(SK,JSON.stringify(dt))}
+function sd(v){if(!v)return null;var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function bc(s){var m={planned:['b-planned','Planifié'],draft:['b-draft','En rédaction'],ready:['b-ready','Prêt'],published:['b-published','Publié']};var r=m[s]||['b-planned',s];return'<span class="badge '+r[0]+'">'+r[1]+'</span>'}
+function er(d){if(!d.i)return null;return(((d.l||0)+(d.c||0)+(d.sh||0))/d.i*100).toFixed(1)+'%'}
+function toast(msg){var t=document.getElementById('lit_toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
 
-  document.getElementById('lit_ov').addEventListener('click',function(e){if(e.target===this)cl()});
-  document.getElementById('lit_confirm').addEventListener('click',function(e){if(e.target===this)closeConfirm()});
-  re();
+function exportData(){
+  var b=new Blob([JSON.stringify(dt,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='tracker_linkedin_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  toast('✓ Données exportées');
+}
+function importData(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(ev){
+    try{
+      var imp=JSON.parse(ev.target.result);
+      if(!Array.isArray(imp))throw new Error();
+      dt=DEF.map(function(def,i){
+        var u=imp[i]||{};
+        return Object.assign({},def,{
+          d:u.d!==undefined?u.d:def.d,s:u.s||def.s,
+          i:u.i!==undefined?u.i:null,l:u.l!==undefined?u.l:null,
+          c:u.c!==undefined?u.c:null,sh:u.sh!==undefined?u.sh:null,
+          clk:u.clk!==undefined?u.clk:null,abs:u.abs!==undefined?u.abs:null,
+          notes:u.notes||null,
+          txt:(u.txt&&u.txt!=='')?u.txt:def.txt,
+          var:(u.var&&u.var!=='')?u.var:def.var,
+          a:u.a||def.a
+        });
+      });
+      save();re();toast('✓ Importé avec succès');
+    }catch(err){toast('⚠ Fichier invalide');}
+  };
+  r.readAsText(f);e.target.value='';
+}
 
-  return{exportData:exportData,importData:importData,filterPosts:filterPosts,toggle:toggle,op:op,cl:cl,sv:sv,askReset:askReset,closeConfirm:closeConfirm,doReset:doReset};
+function filterPosts(f,btn){
+  cf=f;var tabs=document.querySelectorAll('#litracker .ft');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');
+  btn.classList.add('active');re();
+}
+function toggle(i){ex[i]=!ex[i];re()}
+
+function rv(v){
+  if(!v||!v.trim())return'';
+  var parts=v.split('---').map(function(x){return x.trim()}).filter(Boolean);
+  return'<div style="margin-top:12px"><div class="es-title" style="margin-bottom:8px">Variantes non retenues</div>'+parts.map(function(x){return'<div class="variante"><div class="variante-body">'+esc(x)+'</div></div>'}).join('')+'</div>';
+}
+
+function re(){
+  var fl=cf==='all'?dt:cf==='published'?dt.filter(function(d){return d.s==='published'}):dt.filter(function(d){return d.s!=='published'});
+  var sm={planned:'Planifié',draft:'En rédaction',ready:'Prêt',published:'Publié'};
+  var h='';
+  for(var fi=0;fi<fl.length;fi++){
+    var d=fl[fi],ri=dt.indexOf(d),e=er(d),isE=ex[ri];
+    h+='<tr onclick="litracker.toggle('+ri+')" class="'+(isE?'expanded':'')+'">'+
+      '<td class="pn">'+String(d.n).padStart(2,'0')+'</td>'+
+      '<td><div class="pt">'+esc(d.t)+'</div><div class="pa">'+esc(d.a)+'</div></td>'+
+      '<td style="font-size:13px;color:#555;white-space:nowrap">'+(d.d?sd(d.d):'<span class="se">—</span>')+'</td>'+
+      '<td>'+bc(d.s)+'</td>'+
+      '<td style="font-size:13px">'+(d.i!=null?d.i.toLocaleString('fr-FR'):'<span class="se">—</span>')+'</td>'+
+      '<td style="font-size:13px">'+(d.l!=null?d.l:'<span class="se">—</span>')+'</td>'+
+      '<td style="font-size:13px">'+(d.c!=null?d.c:'<span class="se">—</span>')+'</td>'+
+      '<td style="font-size:13px">'+(d.sh!=null?d.sh:'<span class="se">—</span>')+'</td>'+
+      '<td>'+(e?'<span class="eng">'+e+'</span>':'<span class="se">—</span>')+'</td>'+
+      '<td style="color:#bbb;font-size:11px">'+(isE?'▲':'▼')+'</td></tr>'+
+      '<tr class="expand-row '+(isE?'open':'')+'"><td colspan="10" class="expand-cell">'+
+      '<div class="expand-grid">'+
+      '<div class="expand-section"><div class="es-title">Contenu du post</div>'+
+      (d.txt?'<div class="content-body">'+esc(d.txt)+'</div>':'<div style="font-size:12px;color:#bbb;font-style:italic">Pas encore de contenu rédigé.</div>')+
+      rv(d.var)+'</div>'+
+      '<div><div class="expand-section" style="margin-bottom:12px"><div class="es-title">Planning</div>'+
+      '<div class="date-row"><div class="date-item">Date : <span>'+(d.d?sd(d.d):'À planifier')+'</span></div>'+
+      '<div class="date-item">Statut : <span>'+(sm[d.s]||d.s)+'</span></div></div>'+
+      (d.notes?'<div style="font-size:12px;color:#666;background:#fff;border:1px solid #e5e4e0;border-radius:6px;padding:8px 10px;margin-top:6px">'+esc(d.notes)+'</div>':'')+
+      '<button class="edit-btn" onclick="event.stopPropagation();litracker.op('+ri+')">✏️ Modifier ce post</button></div>'+
+      '<div class="expand-section"><div class="es-title">Performances</div><div class="perf-grid">'+
+      '<div class="pstat"><div class="pstat-l">Impressions</div><div class="pstat-v">'+(d.i!=null?d.i.toLocaleString('fr-FR'):'—')+'</div></div>'+
+      '<div class="pstat"><div class="pstat-l">Engagement</div><div class="pstat-v" style="color:'+(d.i?'#7F77DD':'#1a1a1a')+'">'+(er(d)||'—')+'</div></div>'+
+      '<div class="pstat"><div class="pstat-l">Likes</div><div class="pstat-v">'+(d.l!=null?d.l:'—')+'</div></div>'+
+      '<div class="pstat"><div class="pstat-l">Commentaires</div><div class="pstat-v">'+(d.c!=null?d.c:'—')+'</div></div>'+
+      '<div class="pstat"><div class="pstat-l">Partages</div><div class="pstat-v">'+(d.sh!=null?d.sh:'—')+'</div></div>'+
+      '<div class="pstat"><div class="pstat-l">Clics</div><div class="pstat-v">'+(d.clk!=null?d.clk:'—')+'</div></div>'+
+      '<div class="pstat"><div class="pstat-l">Nv. abonnés</div><div class="pstat-v">'+(d.abs!=null?d.abs:'—')+'</div></div>'+
+      '</div></div></div></div></td></tr>';
+  }
+  document.getElementById('lit_tb').innerHTML=h;
+  um();
+}
+
+function um(){
+  var pub=dt.filter(function(d){return d.s==='published'});
+  document.getElementById('lit_m1').textContent=pub.length;
+  document.getElementById('lit_prog').style.width=Math.round(pub.length/dt.length*100)+'%';
+  var ti=pub.filter(function(d){return d.i}).reduce(function(a,d){return a+d.i},0);
+  document.getElementById('lit_m2').textContent=ti>0?ti.toLocaleString('fr-FR'):'—';
+  var rs=pub.filter(function(d){return d.i&&(d.l||d.c||d.sh)}).map(function(d){return((d.l||0)+(d.c||0)+(d.sh||0))/d.i*100});
+  document.getElementById('lit_m3').textContent=rs.length?(rs.reduce(function(a,b){return a+b},0)/rs.length).toFixed(1)+'%':'—';
+  var best=pub.filter(function(d){return d.i}).sort(function(a,b){return((b.l||0)+(b.c||0)+(b.sh||0))/b.i-((a.l||0)+(a.c||0)+(a.sh||0))/a.i})[0];
+  document.getElementById('lit_m4').textContent=best?'#'+String(best.n).padStart(2,'0')+' — '+best.t:'—';
+  document.getElementById('lit_m4b').textContent=best&&best.i?(((best.l||0)+(best.c||0)+(best.sh||0))/best.i*100).toFixed(1)+'% engagement':'—';
+  var nx=dt.find(function(d){return d.s!=='published'});
+  if(nx){document.getElementById('lit_m5').textContent=nx.d?sd(nx.d):'À planifier';document.getElementById('lit_m5b').textContent='#'+String(nx.n).padStart(2,'0')+' — '+nx.t;}
+}
+
+function op(i){
+  ei=i;var d=dt[i];
+  document.getElementById('lit_mh').textContent='#'+String(d.n).padStart(2,'0')+' — '+d.t;
+  document.getElementById('lit_fs').value=d.s;
+  document.getElementById('lit_fd').value=d.d||'';
+  document.getElementById('lit_ftxt').value=d.txt||'';
+  document.getElementById('lit_fangle').value=d.a||'';
+  document.getElementById('lit_fvar').value=d.var||'';
+  document.getElementById('lit_fi').value=d.i||'';
+  document.getElementById('lit_fl').value=d.l||'';
+  document.getElementById('lit_fc').value=d.c||'';
+  document.getElementById('lit_fsh').value=d.sh||'';
+  document.getElementById('lit_fclk').value=d.clk||'';
+  document.getElementById('lit_fabs').value=d.abs||'';
+  document.getElementById('lit_fnotes').value=d.notes||'';
+  document.getElementById('lit_ov').classList.add('open');
+}
+function cl(){document.getElementById('lit_ov').classList.remove('open');ei=null}
+function sv(){
+  if(ei===null)return;
+  dt[ei].s=document.getElementById('lit_fs').value;
+  dt[ei].d=document.getElementById('lit_fd').value||null;
+  dt[ei].txt=document.getElementById('lit_ftxt').value||'';
+  dt[ei].a=document.getElementById('lit_fangle').value||dt[ei].a;
+  dt[ei].var=document.getElementById('lit_fvar').value||'';
+  dt[ei].i=parseInt(document.getElementById('lit_fi').value)||null;
+  dt[ei].l=parseInt(document.getElementById('lit_fl').value)||null;
+  dt[ei].c=parseInt(document.getElementById('lit_fc').value)||null;
+  dt[ei].sh=parseInt(document.getElementById('lit_fsh').value)||null;
+  dt[ei].clk=parseInt(document.getElementById('lit_fclk').value)||null;
+  dt[ei].abs=parseInt(document.getElementById('lit_fabs').value)||null;
+  dt[ei].notes=document.getElementById('lit_fnotes').value||null;
+  save();cl();re();toast('✓ Enregistré');
+}
+function askReset(){document.getElementById('lit_confirm').classList.add('open')}
+function closeConfirm(){document.getElementById('lit_confirm').classList.remove('open')}
+function doReset(){localStorage.removeItem(SK);dt=JSON.parse(JSON.stringify(DEF));ex={};closeConfirm();re();toast('Tracker réinitialisé')}
+
+document.getElementById('lit_ov').addEventListener('click',function(e){if(e.target===this)cl()});
+document.getElementById('lit_confirm').addEventListener('click',function(e){if(e.target===this)closeConfirm()});
+re();
+
+return{exportData:exportData,importData:importData,filterPosts:filterPosts,toggle:toggle,op:op,cl:cl,sv:sv,askReset:askReset,closeConfirm:closeConfirm,doReset:doReset};
 })();
 </script>
